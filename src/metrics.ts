@@ -7,7 +7,7 @@ export interface TrustMetrics {
 }
 
 export function normalizeNetworkScore(jitter: number, loss: number): number {
-  const score = Math.max(0, 100 - jitter * 2 - loss * 5);
+  const score = Math.max(0, 100 - Math.max(0, jitter) * 2 - Math.max(0, loss) * 5);
   return Math.round(score);
 }
 
